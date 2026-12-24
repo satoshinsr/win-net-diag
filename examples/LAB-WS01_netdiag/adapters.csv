@@ -1,0 +1,5 @@
+﻿"ComputerName","InterfaceIndex","InterfaceAlias","Description","LinkSpeedMbps","IPv4","IPv6","DnsServers","Gateway","Status","Reason"
+"LAB-WS01","5","Ethernet","Lab Gigabit Adapter","1000","10.0.10.21/24","2001:db8:10::21/64; fe80::10:21/64","10.0.10.53; 10.0.10.54","10.0.10.1; fe80::1","OK","Has an address, a gateway and DNS"
+"LAB-WS01","9","Wi-Fi","Lab Wireless Adapter","866.7","10.0.20.15/24","","10.0.10.53","10.0.20.1","OK","Has an address, a gateway and DNS"
+"LAB-WS01","14","Host-only","Lab Virtual Adapter","10000","10.0.30.1/24","","","","Review","No default gateway; normal for host-only and lab adapters"
+"LAB-WS01","17","Test bench","Lab USB Adapter","100","169.254.10.20/16","","","","Flagged","Only a self-assigned 169.254.x.x address; no DHCP server answered"

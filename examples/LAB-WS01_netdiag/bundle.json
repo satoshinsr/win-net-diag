@@ -1,0 +1,270 @@
+{
+  "ComputerName": "LAB-WS01",
+  "CollectedUtc": "2026-01-15T09:30:00Z",
+  "PowerShellVersion": "7.5.4",
+  "Checks": {
+    "adapters": {
+      "Script": "Get-AdapterSummary.ps1",
+      "Error": null,
+      "Total": 4,
+      "Flagged": 1,
+      "Review": 1,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "InterfaceIndex": 5,
+          "InterfaceAlias": "Ethernet",
+          "Description": "Lab Gigabit Adapter",
+          "LinkSpeedMbps": 1000.0,
+          "IPv4": "10.0.10.21/24",
+          "IPv6": "2001:db8:10::21/64; fe80::10:21/64",
+          "DnsServers": "10.0.10.53; 10.0.10.54",
+          "Gateway": "10.0.10.1; fe80::1",
+          "Status": "OK",
+          "Reason": "Has an address, a gateway and DNS"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "InterfaceIndex": 9,
+          "InterfaceAlias": "Wi-Fi",
+          "Description": "Lab Wireless Adapter",
+          "LinkSpeedMbps": 866.7,
+          "IPv4": "10.0.20.15/24",
+          "IPv6": "",
+          "DnsServers": "10.0.10.53",
+          "Gateway": "10.0.20.1",
+          "Status": "OK",
+          "Reason": "Has an address, a gateway and DNS"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "InterfaceIndex": 14,
+          "InterfaceAlias": "Host-only",
+          "Description": "Lab Virtual Adapter",
+          "LinkSpeedMbps": 10000.0,
+          "IPv4": "10.0.30.1/24",
+          "IPv6": "",
+          "DnsServers": "",
+          "Gateway": "",
+          "Status": "Review",
+          "Reason": "No default gateway; normal for host-only and lab adapters"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "InterfaceIndex": 17,
+          "InterfaceAlias": "Test bench",
+          "Description": "Lab USB Adapter",
+          "LinkSpeedMbps": 100.0,
+          "IPv4": "169.254.10.20/16",
+          "IPv6": "",
+          "DnsServers": "",
+          "Gateway": "",
+          "Status": "Flagged",
+          "Reason": "Only a self-assigned 169.254.x.x address; no DHCP server answered"
+        }
+      ]
+    },
+    "routes": {
+      "Script": "Get-RouteTableSnapshot.ps1",
+      "Error": null,
+      "Total": 7,
+      "Flagged": 2,
+      "Review": 1,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "0.0.0.0/0",
+          "NextHop": "10.0.10.1",
+          "InterfaceIndex": 5,
+          "InterfaceAlias": "Ethernet",
+          "InterfaceState": "Connected",
+          "RouteMetric": 0,
+          "InterfaceMetric": 25,
+          "EffectiveMetric": 25,
+          "DefaultRank": 1,
+          "Status": "Flagged",
+          "Reason": "2 default routes share effective metric 25"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "0.0.0.0/0",
+          "NextHop": "10.0.20.1",
+          "InterfaceIndex": 9,
+          "InterfaceAlias": "Wi-Fi",
+          "InterfaceState": "Connected",
+          "RouteMetric": 0,
+          "InterfaceMetric": 25,
+          "EffectiveMetric": 25,
+          "DefaultRank": 2,
+          "Status": "Flagged",
+          "Reason": "2 default routes share effective metric 25"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "0.0.0.0/0",
+          "NextHop": "192.0.2.1",
+          "InterfaceIndex": 21,
+          "InterfaceAlias": "Dock",
+          "InterfaceState": "Disconnected",
+          "RouteMetric": 0,
+          "InterfaceMetric": 5,
+          "EffectiveMetric": 5,
+          "DefaultRank": null,
+          "Status": "Review",
+          "Reason": "Default route on an interface that is not connected"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "10.0.10.0/24",
+          "NextHop": "0.0.0.0",
+          "InterfaceIndex": 5,
+          "InterfaceAlias": "Ethernet",
+          "InterfaceState": "Connected",
+          "RouteMetric": 256,
+          "InterfaceMetric": 25,
+          "EffectiveMetric": 281,
+          "DefaultRank": null,
+          "Status": "OK",
+          "Reason": "Not a default route"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "10.0.20.0/24",
+          "NextHop": "0.0.0.0",
+          "InterfaceIndex": 9,
+          "InterfaceAlias": "Wi-Fi",
+          "InterfaceState": "Connected",
+          "RouteMetric": 256,
+          "InterfaceMetric": 25,
+          "EffectiveMetric": 281,
+          "DefaultRank": null,
+          "Status": "OK",
+          "Reason": "Not a default route"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "10.0.30.0/24",
+          "NextHop": "0.0.0.0",
+          "InterfaceIndex": 14,
+          "InterfaceAlias": "Host-only",
+          "InterfaceState": "Connected",
+          "RouteMetric": 256,
+          "InterfaceMetric": 35,
+          "EffectiveMetric": 291,
+          "DefaultRank": null,
+          "Status": "OK",
+          "Reason": "Not a default route"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "DestinationPrefix": "127.0.0.0/8",
+          "NextHop": "0.0.0.0",
+          "InterfaceIndex": 1,
+          "InterfaceAlias": "Loopback Pseudo-Interface 1",
+          "InterfaceState": "Connected",
+          "RouteMetric": 256,
+          "InterfaceMetric": 75,
+          "EffectiveMetric": 331,
+          "DefaultRank": null,
+          "Status": "OK",
+          "Reason": "Not a default route"
+        }
+      ]
+    },
+    "dns": {
+      "Script": "Get-DnsHealthCheck.ps1",
+      "Error": null,
+      "Total": 4,
+      "Flagged": 2,
+      "Review": 1,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "Server": "10.0.10.53",
+          "HostName": "example.com",
+          "RecordType": "A",
+          "Result": "Resolved",
+          "Answers": "192.0.2.80",
+          "LatencyMs": 11.4,
+          "Status": "OK",
+          "Reason": "Answered"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Server": "10.0.10.53",
+          "HostName": "example.org",
+          "RecordType": "A",
+          "Result": "Resolved",
+          "Answers": "192.0.2.81",
+          "LatencyMs": 312.6,
+          "Status": "Review",
+          "Reason": "Slower than 200 ms"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Server": "10.0.10.54",
+          "HostName": "example.com",
+          "RecordType": "A",
+          "Result": "TimedOut",
+          "Answers": "",
+          "LatencyMs": 10021.5,
+          "Status": "Flagged",
+          "Reason": "The server did not answer"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Server": "10.0.10.54",
+          "HostName": "example.org",
+          "RecordType": "A",
+          "Result": "TimedOut",
+          "Answers": "",
+          "LatencyMs": 10018.2,
+          "Status": "Flagged",
+          "Reason": "The server did not answer"
+        }
+      ]
+    },
+    "tcp-paths": {
+      "Script": "Get-TcpPathCheck.ps1",
+      "Error": null,
+      "Total": 3,
+      "Flagged": 2,
+      "Review": 0,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "Target": "web01.lab.example:443",
+          "HostName": "web01.lab.example",
+          "Port": 443,
+          "Address": "192.0.2.80",
+          "Result": "Open",
+          "LatencyMs": 4.2,
+          "Status": "OK",
+          "Reason": "Connection opened"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Target": "web01.lab.example:8080",
+          "HostName": "web01.lab.example",
+          "Port": 8080,
+          "Address": "192.0.2.80",
+          "Result": "Refused",
+          "LatencyMs": 2031.7,
+          "Status": "Flagged",
+          "Reason": "The connection was refused; the port is closed or a device on the path rejected it"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Target": "10.0.10.20:3389",
+          "HostName": "10.0.10.20",
+          "Port": 3389,
+          "Address": "10.0.10.20",
+          "Result": "TimedOut",
+          "LatencyMs": 3000.9,
+          "Status": "Flagged",
+          "Reason": "No reply; the host may be off, or a firewall dropped the attempt"
+        }
+      ]
+    }
+  }
+}

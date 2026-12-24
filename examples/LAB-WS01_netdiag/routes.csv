@@ -1,0 +1,8 @@
+﻿"ComputerName","DestinationPrefix","NextHop","InterfaceIndex","InterfaceAlias","InterfaceState","RouteMetric","InterfaceMetric","EffectiveMetric","DefaultRank","Status","Reason"
+"LAB-WS01","0.0.0.0/0","10.0.10.1","5","Ethernet","Connected","0","25","25","1","Flagged","2 default routes share effective metric 25"
+"LAB-WS01","0.0.0.0/0","10.0.20.1","9","Wi-Fi","Connected","0","25","25","2","Flagged","2 default routes share effective metric 25"
+"LAB-WS01","0.0.0.0/0","192.0.2.1","21","Dock","Disconnected","0","5","5",,"Review","Default route on an interface that is not connected"
+"LAB-WS01","10.0.10.0/24","0.0.0.0","5","Ethernet","Connected","256","25","281",,"OK","Not a default route"
+"LAB-WS01","10.0.20.0/24","0.0.0.0","9","Wi-Fi","Connected","256","25","281",,"OK","Not a default route"
+"LAB-WS01","10.0.30.0/24","0.0.0.0","14","Host-only","Connected","256","35","291",,"OK","Not a default route"
+"LAB-WS01","127.0.0.0/8","0.0.0.0","1","Loopback Pseudo-Interface 1","Connected","256","75","331",,"OK","Not a default route"

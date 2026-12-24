@@ -1,0 +1,10 @@
+# Real reports hold internal addresses and host names. Only the synthetic ones in examples/ belong in git.
+*.csv
+*.json
+summary.md
+reports/
+!examples/**
+
+testResults.xml
+.vscode/
+.env
