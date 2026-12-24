@@ -58,7 +58,7 @@ Take `.\Get-TcpPathCheck.ps1 -Target server01.lab.example:443, 10.0.10.20:3389 -
 
 ### The bundle
 
-`Export-NetDiagBundle.ps1` checks that the target folder exists, builds a name such as `LAB-WS01_netdiag_20260115-093000`, and asks `ShouldProcess` before anything else. With `-WhatIf`, no check runs and no traffic is sent.
+`Export-NetDiagBundle.ps1` checks that the target folder exists and never creates it for you. It builds a name from `$env:COMPUTERNAME` and the time, such as `NESR_netdiag_20261224-141839` on a PC called `NESR`, and asks `ShouldProcess` before anything else. With `-WhatIf`, no check runs and no traffic is sent.
 
 It then goes through the `$checks` table, running each script with its own CSV path. Results collect in `$results`, and the Markdown builds up in `$overview` and `$details`. At the end it writes `bundle.json` and `summary.md`, and returns one object with the folder, the totals and `FailedChecks`.
 
@@ -87,15 +87,27 @@ Start with adapters and work down, since each layer depends on the one above. A 
 From the `scripts` folder on Windows:
 
 ```powershell
-.\Export-NetDiagBundle.ps1 -OutputPath . -WhatIf
-.\Export-NetDiagBundle.ps1 -OutputPath . -HostName files.lab.example -Target files.lab.example:445
+New-Item -ItemType Directory -Force .\reports | Out-Null
+.\Export-NetDiagBundle.ps1 -OutputPath .\reports -WhatIf
+.\Export-NetDiagBundle.ps1 -OutputPath .\reports -HostName files.lab.example -Target files.lab.example:445
 ```
+
+`.gitignore` covers `reports/`, and also folders starting `NESR_`. A bundle from a PC with another name has a different prefix, so keep those in `reports/`.
 
 Choose names and targets that matter on your network. The defaults only show that general internet access works. Elevation was not needed on the machine used for testing. If script execution is blocked, see the execution policy section in the [README](../README.md).
 
 ## Testing it
 
-With Pester 5 installed, run `Invoke-Pester .\tests` from the repo root. `tests/WinNetDiag.Tests.ps1` has four groups:
+Use Windows PowerShell 5.1 and import Pester by version. Windows comes with Pester 3.4.0, which uses an older syntax, and it stays installed beside the new one:
+
+```powershell
+$PSVersionTable.PSVersion
+Get-Module Pester -ListAvailable | Select-Object Version, ModuleBase
+Import-Module Pester -RequiredVersion 6.3.0
+Invoke-Pester .\tests
+```
+
+Run that from the repo root. If 3.4.0 was already loaded in the window, open a new one. The README has the install command. `tests/WinNetDiag.Tests.ps1` has four groups:
 
 - "Source rules" parses each script. It checks for ASCII text, complete help, and calls only to commands on a fixed read-only list.
 - "Checks against synthetic data" loads `tests/Fixtures.ps1`. Its functions share names with the Windows cmdlets, and PowerShell picks a function over a cmdlet, so the scripts read invented data without knowing it. The bundle tests use the stubs, so they send no traffic.
@@ -133,7 +145,7 @@ Keep the scripts to ASCII. Windows PowerShell 5.1 can misread other characters i
 
 ### What has been tested, and what has not
 
-All 75 tests passed on one physical Windows 11 Home PC, in Windows PowerShell 5.1, without elevation. The route rows were also compared with Windows on that PC: the row count matched, every effective metric added up, and the first-ranked default route was the one `Find-NetRoute` chose. On Linux with PowerShell 7.5.4, the 68 portable tests passed.
+All 75 tests passed on one physical Windows 11 Home PC, in Windows PowerShell 5.1, without elevation, with Pester 6.3.0. The route rows were also compared with Windows on that PC: the row count matched, every effective metric added up, and the first-ranked default route was the one `Find-NetRoute` chose. On Linux with PowerShell 7.5.4, the 68 portable tests passed.
 
 These have not been tried:
 

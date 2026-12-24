@@ -33,9 +33,17 @@ cd win-net-diag\scripts
 
 Every row has a `Status`. `OK` means the check found nothing to raise, `Flagged` means someone should look at it, and `Review` means it may be normal for this machine. The `Reason` column says why.
 
-The `Get-*` scripts return objects and write nothing unless you pass `-OutputPath`, whose extension chooses `.csv` or `.json`. An existing file is left alone unless you add `-Force`. `Export-NetDiagBundle.ps1` takes an existing folder instead.
+The `Get-*` scripts return objects and write nothing unless you pass `-OutputPath`, whose extension chooses `.csv` or `.json`. An existing file is left alone unless you add `-Force`. `Export-NetDiagBundle.ps1` takes a folder instead. That folder must already exist, or the script stops with `OutputPath must be an existing folder`.
 
-`-WhatIf` works on all five and stops the report file being written. The `Get-*` scripts still run their check, so the DNS and TCP scripts still send traffic. The bundle script with `-WhatIf` only names the folder it would create.
+Inside it, the bundle gets its own folder, named `<COMPUTER>_netdiag_<yyyyMMdd-HHmmss>`. The first part is the name of the PC. On one called `NESR` you get `NESR_netdiag_20261224-141839`.
+
+`-WhatIf` works on all five and stops the report file being written. The `Get-*` scripts still run their check, so the DNS and TCP scripts still send traffic. The bundle script with `-WhatIf` only names the folder it would create:
+
+```powershell
+New-Item -ItemType Directory -Force .\reports | Out-Null
+.\Export-NetDiagBundle.ps1 -OutputPath .\reports -WhatIf
+.\Export-NetDiagBundle.ps1 -OutputPath .\reports
+```
 
 ## Traffic they send
 
@@ -62,12 +70,20 @@ Reports contain the computer name, adapter names, internal addresses, DNS server
 
 [`examples/LAB-WS01_netdiag/`](examples/LAB-WS01_netdiag/summary.md) is a bundle made from invented data. `tests/New-ExampleOutput.ps1` regenerates it.
 
-The tests need Pester 5. Windows ships with Pester 3, so install the newer one first:
+The tests need Pester 5 or newer. Windows ships with 3.4.0, which can't run them. Install 6.3.0 once:
 
 ```powershell
-Install-Module Pester -MinimumVersion 5.0 -MaximumVersion 5.99 -Scope CurrentUser -SkipPublisherCheck
+Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser -SkipPublisherCheck
+```
+
+Then, from the repository root in a new Windows PowerShell 5.1 window:
+
+```powershell
+Import-Module Pester -RequiredVersion 6.3.0
 Invoke-Pester .\tests
 ```
+
+Naming the version stops PowerShell from picking up 3.4.0 by mistake.
 
 There are 75 tests. 68 use invented data or the loopback address and run on any OS. The other 7 read the machine they run on, send a few lookups and connections, and are skipped outside Windows. To leave them out, add `-ExcludeTagFilter Live`.
 

@@ -16,6 +16,7 @@
 | Where | What ran | Result |
 | --- | --- | --- |
 | Windows PowerShell 5.1.26100 on Windows 11 Home, not elevated, Pester 5.7.1 | Full suite, live tests included | 75 passed |
+| Windows PowerShell 5.1.26100 on Windows 11 Home, Pester 6.3.0 | Full suite, live tests included | 75 passed |
 | PowerShell 7.5.4 on Linux, Pester 5.7.1 | Full suite | 68 passed, 7 live tests skipped |
 | Same Windows machine | Route rows compared with `Get-NetRoute` and `Find-NetRoute` | 34 of 34 rows and metrics matched, same preferred route |
 | PSScriptAnalyzer 1.24.0 | `scripts/`, default rules plus 5.1 and 7.0 compatibility rules | No findings |

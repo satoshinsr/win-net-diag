@@ -8,3 +8,14 @@ reports/
 testResults.xml
 .vscode/
 .env
+
+# Caches, build output and local reports
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+*.partial.docx
+NESR_*
